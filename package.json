@@ -3,13 +3,29 @@
   "version": "1.0.50",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "bun run --watch src/index.ts"
+    "dev": "bun run --watch src/index.ts",
+    "db:pull": "drizzle-kit pull",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
+    "import:audit": "bun run scripts/import/audit-csv.ts",
+    "import:references": "bun run scripts/import/import-reference-data.ts",
+    "import:products": "bun run scripts/import/import-products.ts"
   },
   "dependencies": {
-    "elysia": "latest"
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "elysia": "latest",
+    "pg": "^8.23.1",
+    "postgres": "^4.3.0"
   },
   "devDependencies": {
-    "bun-types": "latest"
+    "@types/pg": "^8.23.1",
+    "bun-types": "latest",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   },
   "module": "src/index.js"
 }

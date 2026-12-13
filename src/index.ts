@@ -1,7 +1,13 @@
-import { Elysia } from "elysia";
+import "dotenv/config";
+import { app } from "./app";
+import { client } from "./db";
 
-const app = new Elysia().get("/", () => "Hello Elysia").listen(3000);
+const port = Number(process.env.PORT ?? 3000);
 
-console.log(
-  `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`
-);
+app.onStop(async () => {
+  await client.end();
+});
+
+app.listen(port, ({ hostname, port }) => {
+  console.log(`NutriScan API running at http://${hostname}:${port}`);
+});
