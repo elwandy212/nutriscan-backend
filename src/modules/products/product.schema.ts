@@ -6,3 +6,9 @@ export const barcodeParamsSchema = t.Object({
     maxLength: 32,
   }),
 });
+
+export const productIdParamsSchema = t.Object({
+  productId: t.String({
+    format: "uuid",
+  }),
+});
